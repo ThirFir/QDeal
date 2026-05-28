@@ -19,12 +19,13 @@ composeBom = "2026.05.01"
 jetbrainsKotlinJvm = "2.3.21"
 nav3Core = "1.1.2"
 lifecycleViewmodelNav3 = "2.10.0"
-kotlinxSerializationCore = "1.11.0"
+kotlinxSerialization = "1.11.0"
 androidxTestExt = "1.3.0"
 ksp = "2.3.8"
 hilt = "2.59.2"
 hiltCompose = "1.3.0"
 javaxInject = "1"
+jsoup = "1.22.2"
 
 [libraries]
 
@@ -32,7 +33,7 @@ javaxInject = "1"
 androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "nav3Core" }
 androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "nav3Core" }
 androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycleViewmodelNav3" }
-kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerializationCore" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerialization" }
 
 # region Android KTX
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -54,6 +55,12 @@ hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 hilt-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltCompose" }
 javax-inject = { group = "javax.inject", name = "javax.inject", version.ref = "javaxInject" }
+
+# region Serialization
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
+# region HTML Parsing
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 
 # region Test
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
