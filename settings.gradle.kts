@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "QDeal"
 include(":app")
+include(":core")
