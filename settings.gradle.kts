@@ -27,3 +27,4 @@ rootProject.name = "QDeal"
 include(":app")
 include(":core")
 include(":core:designsystem")
+include(":core:data")
