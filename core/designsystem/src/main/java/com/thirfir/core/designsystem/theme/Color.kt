@@ -29,7 +29,7 @@ data class QDealColor(
     val red700: Color = Color(0xFFC70C32),
     val red800: Color = Color(0xFFA20D2D),
     val red900: Color = Color(0xFF86122B),
-    
+
     val orange50: Color = Color(0xFFFFF3E8),
     val orange100: Color = Color(0xFFFFE2C2),
     val orange200: Color = Color(0xFFFFC58A),
