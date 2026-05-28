@@ -32,9 +32,5 @@ fun Project.configureAndroidLibrary() {
             sourceCompatibility = JAVA_COMPATIBILITY
             targetCompatibility = JAVA_COMPATIBILITY
         }
-
-        buildFeatures {
-            compose = true
-        }
     }
 }
