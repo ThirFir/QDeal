@@ -10,6 +10,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
 
+object QDealTheme {
+
+    val typography: QDealTypography
+        @Composable
+        get() = LocalQDealTypography.current
+
+    val colors: QDealColor
+        @Composable
+        get() = LocalQDealColor.current
+}
+
 @Composable
 fun QDealTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
