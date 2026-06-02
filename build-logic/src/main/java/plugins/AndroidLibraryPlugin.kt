@@ -1,6 +1,7 @@
 package plugins
 
 import configurations.configureAndroidLibrary
+import extensions.kotlinAndroid
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
@@ -15,6 +16,12 @@ class AndroidLibraryPlugin: Plugin<Project> {
             }
 
             configureAndroidLibrary()
+
+            kotlinAndroid {
+                compilerOptions {
+                    freeCompilerArgs.add("-Xexplicit-backing-fields")
+                }
+            }
         }
     }
 }
