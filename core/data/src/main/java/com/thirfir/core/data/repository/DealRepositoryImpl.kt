@@ -19,11 +19,13 @@ internal class DealRepositoryImpl @Inject constructor(
     private val scope = CoroutineScope(dispatcher)
     private val scrapers = dealScraperFactory.create()
 
-    override suspend fun getDeals(since: LocalDateTime): List<Deal> {
-        return scrapers.map { scraper ->
-            scope.async {
-                scraper.scrape(since).map { response -> response.toDeal() }
-            }
-        }.awaitAll().flatten()
+    override suspend fun getDeals(since: LocalDateTime): Result<List<Deal>> {
+        return runCatching {
+            scrapers.map { scraper ->
+                scope.async {
+                    scraper.scrape(since).map { response -> response.toDeal() }
+                }
+            }.awaitAll().flatten()
+        }
     }
 }

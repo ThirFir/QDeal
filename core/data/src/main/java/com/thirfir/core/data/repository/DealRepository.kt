@@ -5,5 +5,5 @@ import java.time.LocalDateTime
 
 interface DealRepository {
 
-    suspend fun getDeals(since: LocalDateTime): List<Deal>
+    suspend fun getDeals(since: LocalDateTime): Result<List<Deal>>
 }
