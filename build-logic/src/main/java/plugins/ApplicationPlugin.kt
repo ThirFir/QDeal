@@ -4,6 +4,7 @@ import configurations.configureApplication
 import configurations.configureKotlinAndroid
 import extensions.catalog
 import extensions.implementation
+import extensions.kotlinAndroid
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
@@ -16,6 +17,12 @@ class ApplicationPlugin : Plugin<Project> {
 
             configureKotlinAndroid()
             configureApplication()
+
+            kotlinAndroid {
+                compilerOptions {
+                    freeCompilerArgs.add("-Xexplicit-backing-fields")
+                }
+            }
 
             dependencies {
                 implementation(catalog.findLibrary("androidx-core-ktx").get())
