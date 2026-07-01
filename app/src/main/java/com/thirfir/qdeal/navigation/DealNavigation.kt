@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.thirfir.feature.deal.main.screen.DealScreen
 import com.thirfir.feature.deal.main.screen.DealsScreen
 import com.thirfir.qdeal.navigation.route.DealRoute
 
@@ -33,6 +34,13 @@ fun DealNavigation(
                 )
             }
             entry<DealRoute.Deal> {
+                DealScreen(
+                    modifier = Modifier.fillMaxSize(),
+                    deal = it.deal,
+                    onExternalBrowserOpened = {
+                        dealBackStack.removeLastOrNull()
+                    }
+                )
             }
         }
     )

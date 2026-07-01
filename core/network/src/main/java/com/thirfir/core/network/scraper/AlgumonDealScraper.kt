@@ -122,7 +122,7 @@ internal class AlgumonDealScraper @Inject constructor(
             price = parseWon(string("price")),
             deliveryCharge = parseDeliveryCharge(string("deliveryInfo")),
             shop = nonBlankString("storeName") ?: string("siteName").orEmpty(),
-            link = "$BASE_URL/n/deal/$id",
+            originalUrl = string("originalUrl").orEmpty(),
             imageUrl = string("thumbnailUrl").orEmpty(),
             createdAt = createdAt,
         )
@@ -136,7 +136,7 @@ internal class AlgumonDealScraper @Inject constructor(
             price = price,
             deliveryCharge = deliveryCharge,
             shop = shop,
-            link = link,
+            link = resolveFinalLink(originalUrl) ?: originalUrl.ifBlank { "$BASE_URL/n/deal/$id" },
             imageUrl = imageUrl,
             uploadedAt = createdAt,
         )
@@ -176,6 +176,29 @@ internal class AlgumonDealScraper @Inject constructor(
         return parseWon(deliveryText)
     }
 
+    private fun resolveFinalLink(originalUrl: String): String? {
+        if (originalUrl.isBlank()) return null
+
+        return runCatching {
+            val body = Jsoup.connect(originalUrl)
+                .userAgent(USER_AGENT)
+                .ignoreContentType(true)
+                .timeout(TIMEOUT_MILLIS)
+                .execute()
+                .body()
+
+            LOCATION_HREF_REGEX
+                .find(body)
+                ?.groupValues
+                ?.get(1)
+                ?.takeIf { it.isNotBlank() }
+                ?: Jsoup.parse(body, originalUrl)
+                    .selectFirst("a[href]")
+                    ?.absUrl("href")
+                    ?.takeIf { it.isNotBlank() }
+        }.getOrNull()
+    }
+
     private data class AlgumonPage(
         val deals: List<AlgumonDeal> = emptyList(),
         val endCursor: String? = null,
@@ -189,7 +212,7 @@ internal class AlgumonDealScraper @Inject constructor(
         val price: Int,
         val deliveryCharge: Int,
         val shop: String,
-        val link: String,
+        val originalUrl: String,
         val imageUrl: String,
         val createdAt: LocalDateTime,
     )
@@ -201,6 +224,7 @@ internal class AlgumonDealScraper @Inject constructor(
         private const val ROOT_DATA_INDEX = 0
         private const val TIMEOUT_MILLIS = 10_000
         private const val USER_AGENT = "Mozilla/5.0 (compatible; QDeal/1.0)"
+        private val LOCATION_HREF_REGEX = Regex("""(?:window\.)?location(?:\.href)?\s*=\s*["']([^"']+)["']""")
         private val WON_REGEX = Regex("""\d[\d,]*""")
     }
 }
