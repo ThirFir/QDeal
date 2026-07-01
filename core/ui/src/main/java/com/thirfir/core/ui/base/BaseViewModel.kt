@@ -8,24 +8,26 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.onSubscription
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 abstract class BaseViewModel<S: UiState, E: SideEffect> : ViewModel() {
 
     abstract val initialState: S
 
-    abstract suspend fun initialize()
-    val state: StateFlow<S>
-        field = MutableStateFlow(initialState)
-
-    init {
-        viewModelScope.launch {
-            initialize()
-        }
-    }
+    private val _state by lazy { MutableStateFlow(initialState) }
+    val state: StateFlow<S> by lazy { _state.onSubscription { initialize() } }
 
     private val sideEffect = MutableSharedFlow<E>(extraBufferCapacity = 1)
+
+    abstract suspend fun initialize()
 
     @SuppressLint("ComposableNaming")
     @Composable
@@ -37,8 +39,12 @@ abstract class BaseViewModel<S: UiState, E: SideEffect> : ViewModel() {
         }
     }
 
+    protected fun postSideEffect(sideEffect: E) {
+        this.sideEffect.tryEmit(sideEffect)
+    }
+
     fun reduce(state: S) {
-        this.state.value = state
+        _state.value = state
     }
 
     inline fun <reified SC : S> runOn(action: SC.() -> Unit) {

@@ -39,7 +39,7 @@ fun PriceText(
     style: TextStyle = LocalTextStyle.current
 ) {
     Text(
-        text = "${DecimalFormat("#, ###").format(price)}원",
+        text = "${DecimalFormat("#,###").format(price)}원",
         modifier = modifier,
         color = color,
         autoSize = autoSize,

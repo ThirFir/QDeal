@@ -1,7 +1,6 @@
 package com.thirfir.core.network.scraper
 
 import com.thirfir.core.network.response.DealResponse
-import com.thirfir.core.network.response.NormalizedDateTime
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -13,7 +12,6 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import org.jsoup.Jsoup
 import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 internal class AlgumonDealScraper @Inject constructor(
@@ -123,10 +121,9 @@ internal class AlgumonDealScraper @Inject constructor(
             category = DEFAULT_CATEGORY,
             price = parseWon(string("price")),
             deliveryCharge = parseDeliveryCharge(string("deliveryInfo")),
-            shop = string("storeName").orEmpty(),
+            shop = nonBlankString("storeName") ?: string("siteName").orEmpty(),
             link = "$BASE_URL/n/deal/$id",
             imageUrl = string("thumbnailUrl").orEmpty(),
-            uploadedAt = createdAt.format(NORMALIZED_DATE_TIME_FORMATTER),
             createdAt = createdAt,
         )
     }
@@ -141,12 +138,16 @@ internal class AlgumonDealScraper @Inject constructor(
             shop = shop,
             link = link,
             imageUrl = imageUrl,
-            uploadedAt = NormalizedDateTime(uploadedAt),
+            uploadedAt = createdAt,
         )
     }
 
     private fun JsonObject.string(name: String): String? {
         return (get(name) as? JsonPrimitive)?.contentOrNull
+    }
+
+    private fun JsonObject.nonBlankString(name: String): String? {
+        return string(name)?.takeIf { it.isNotBlank() }
     }
 
     private fun JsonObject.int(name: String): Int? {
@@ -190,7 +191,6 @@ internal class AlgumonDealScraper @Inject constructor(
         val shop: String,
         val link: String,
         val imageUrl: String,
-        val uploadedAt: String,
         val createdAt: LocalDateTime,
     )
 
@@ -202,6 +202,5 @@ internal class AlgumonDealScraper @Inject constructor(
         private const val TIMEOUT_MILLIS = 10_000
         private const val USER_AGENT = "Mozilla/5.0 (compatible; QDeal/1.0)"
         private val WON_REGEX = Regex("""\d[\d,]*""")
-        private val NORMALIZED_DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
     }
 }

@@ -1,9 +1,12 @@
 package plugins
 
 import configurations.configureAndroidLibrary
+import extensions.catalog
+import extensions.implementation
 import extensions.kotlinAndroid
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.dependencies
 
 class AndroidLibraryPlugin: Plugin<Project> {
 
@@ -16,6 +19,10 @@ class AndroidLibraryPlugin: Plugin<Project> {
             }
 
             configureAndroidLibrary()
+
+            dependencies {
+                implementation(catalog.findLibrary("kotlinx-coroutines-android").get())
+            }
 
             kotlinAndroid {
                 compilerOptions {
